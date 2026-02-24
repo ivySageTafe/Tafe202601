@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Windows;
 using Windows.ApplicationModel;
 using Windows.ApplicationModel.Activation;
 using Windows.UI.Core;

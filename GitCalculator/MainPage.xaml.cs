@@ -9,10 +9,10 @@ namespace Calculator
 {
 	public sealed partial class MainPage : Page
 	{
-		// add comment here
+		 
 		public static MainPage mainPage { get; set; }
 
-		// add comment here
+		// Locates and loads corresponding XAML code, sets up key press inputs
 		public MainPage()
 		{
 			InitializeComponent();
@@ -22,7 +22,7 @@ namespace Calculator
 			Window.Current.CoreWindow.CharacterReceived += keyPress;
 		}
 
-		// add comment here
+		// Sets up page, with window size and design choices
 		private void pageLoaded(object sender, RoutedEventArgs e)
 		{
 			// window minimum size
@@ -38,19 +38,19 @@ namespace Calculator
 			titleBar.ButtonInactiveForegroundColor = Windows.UI.Colors.White;
 		}
 
-		// add comment here
+		// CLear button click event, references method in utils.cs
 		private void handleClearButtonClick(object sender, RoutedEventArgs e)
 		{
 			Utils.Utils.handleClearButtonClick();
 		}
 
-		// add comment here
+		// Equals button click event, references method in utils.cs
 		private void handleEqualButtonClick(object sender, RoutedEventArgs e)
 		{
 			Utils.Utils.handleEqualButtonClick();
 		}
 
-		// add comment here
+		// Handles key presses and inputs by the user, parsing them using methods in utils.cs
 		private async void keyPress(CoreWindow sender, CharacterReceivedEventArgs args)
 		{
 			if ((args.KeyCode >= 48 && args.KeyCode <= 57) || (args.KeyCode >= 96 && args.KeyCode <= 105))
@@ -60,7 +60,7 @@ namespace Calculator
 				if (args.KeyCode >= 48 && args.KeyCode <= 57)
 					number = args.KeyCode - 48;             // pressed key 0 ~ 9
 				else
-					number = args.KeyCode - 96;				// pressed  0 ~ 9 on number keypad
+					number = args.KeyCode - 96;             // pressed  0 ~ 9 on number keypad
 
 				Utils.Utils.handleClick(number.ToString());
 			}

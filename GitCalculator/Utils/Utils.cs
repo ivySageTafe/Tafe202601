@@ -7,22 +7,22 @@ namespace Calculator.Utils
 {
 	public static class Utils
 	{
-		// add comment here
-		private static int executeExpression(string text)
+		// This method is used below to parse the mathematical expression entered by the user as a string and find its value. This is then converted to a double data type and returned. 
+		private static double executeExpression(string text)
 		{
 			string number = new DataTable().Compute(text, "").ToString();
 			double numberDouble = Convert.ToDouble(number);
 
-			return Convert.ToInt16(numberDouble);
+			return numberDouble;
 		}
 
-		// add comment here
+		// Method checks whether a character is numeric, returns True or False
 		private static bool isNumeric(char character)
 		{
 			return int.TryParse(character.ToString(), out _);
 		}
 
-		//
+		// Adds inputs to the primary display, catching if the expression is too long
 		public static void handleClick(string number)
 		{
 			TextBlock primaryDisplay = MainPage.mainPage.primaryDisplay;
@@ -40,19 +40,19 @@ namespace Calculator.Utils
 					}
 					else
 					{
-						errorDisplay.Text = "The exp. can have until 50 digits";
+						errorDisplay.Text = "The exp. can have up to 50 digits";
 						FlyoutBase.ShowAttachedFlyout(primaryDisplay);
 					}
 				}
 			}
 			else
 			{
-				errorDisplay.Text = "The number can have until 6 digits";
+				errorDisplay.Text = "The number can have up to 6 digits";
 				FlyoutBase.ShowAttachedFlyout(primaryDisplay);
 			}
 		}
 
-		// add comment here
+		// Operation button click event, which shifts the string in the primary textbox to the secondary one and adds the operation of choice. The primary text box is cleared for the user to enter the second clause of the expression. 
 		public static void handleOperationClick(string operation)
 		{
 			TextBlock primaryDisplay = MainPage.mainPage.primaryDisplay;
@@ -76,14 +76,14 @@ namespace Calculator.Utils
 			}
 		}
 
-		// add comment here
+		// Clear button click event, clears text displays
 		public static void handleClearButtonClick()
 		{
 			MainPage.mainPage.primaryDisplay.Text = "";
 			MainPage.mainPage.secondaryDisplay.Text = "";
 		}
 
-		// add comment here
+		// Equal button click event, attempts calculation using executeExpression method and catches error
 		public static void handleEqualButtonClick()
 		{
 			TextBlock primaryDisplay = MainPage.mainPage.primaryDisplay;
@@ -92,7 +92,7 @@ namespace Calculator.Utils
 
 			try
 			{
-				primaryDisplay.Text = executeExpression(primaryDisplay.Text + secondaryDisplay.Text).ToString();  //
+				primaryDisplay.Text = executeExpression(secondaryDisplay.Text + primaryDisplay.Text).ToString(); 
 
 				if (primaryDisplay.Text.Length > 6)
 					primaryDisplay.FontSize = 48;
@@ -105,7 +105,7 @@ namespace Calculator.Utils
 			}
 		}
 
-		// add comment here
+		// Method used to delete characters in the primary display when a backspace is inputed. 
 		public static void handleBackspace()
 		{
 			TextBlock primaryDisplay = MainPage.mainPage.primaryDisplay;
